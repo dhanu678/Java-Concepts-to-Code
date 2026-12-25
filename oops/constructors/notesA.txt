@@ -1,0 +1,221 @@
+
+# Java Constructors
+
+## 1. Introduction
+A constructor is a special member of a class used to initialize objects.
+
+### Key Points
+- Constructor name must be the same as the class name.
+- It does not have any return type.
+- It is called automatically when an object is created.
+- It is used to initialize instance variables.
+- Constructors support overloading.
+
+## 2. Types of Constructors
+
+Java has three commonly discussed constructor types:
+
+1. Default Constructor
+2. No-Argument Constructor
+3. Parameterized Constructor
+
+## 3. Default Constructor
+
+A default constructor is automatically provided by the Java compiler when no constructor is declared in a class.
+
+### Example
+
+```java
+class Student {
+    int id;
+    String name;
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+
+        System.out.println(s1.id);
+        System.out.println(s1.name);
+    }
+}
+```
+
+### Output
+```text
+0
+null
+```
+
+**Note:** If we declare our own constructor, the compiler does not automatically provide a default constructor.
+
+## 4. No-Argument Constructor
+
+A constructor that does not accept any parameters is called a no-argument constructor.
+
+### Example
+
+```java
+class Student {
+
+    Student() {
+        System.out.println("Constructor called");
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+    }
+}
+```
+
+### Output
+```text
+Constructor called
+```
+
+## 5. Parameterized Constructor
+
+A constructor that accepts parameters to initialize object variables is called a parameterized constructor.
+
+### Example
+
+```java
+class Student {
+
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student(101, "Rahul");
+        s1.display();
+    }
+}
+```
+
+### Output
+```text
+ID: 101
+Name: Rahul
+```
+
+## 6. Constructor Overloading
+
+Defining multiple constructors in the same class with different parameter lists is called constructor overloading.
+
+### Example
+
+```java
+class Student {
+
+    Student() {
+        System.out.println("No arguments");
+    }
+
+    Student(int id) {
+        System.out.println("ID: " + id);
+    }
+
+    Student(int id, String name) {
+        System.out.println(id + " " + name);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        Student s2 = new Student(101);
+        Student s3 = new Student(102, "Amit");
+    }
+}
+```
+
+### Output
+```text
+No arguments
+ID: 101
+102 Amit
+```
+
+## 8. this Keyword in Constructor
+
+The `this` keyword refers to the current object.
+
+It is used to differentiate instance variables from local parameters.
+
+### Example
+
+```java
+class Employee {
+
+    int id;
+    String name;
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println(id);
+        System.out.println(name);
+    }
+
+    public static void main(String[] args) {
+        Employee e1 = new Employee(101, "Rahul");
+        e1.display();
+    }
+}
+```
+
+## 9. Constructor Chaining
+
+Calling one constructor from another constructor is called constructor chaining.
+
+### Using this()
+
+```java
+class Student {
+
+    Student() {
+        this(101);
+        System.out.println("Default constructor");
+    }
+
+    Student(int id) {
+        System.out.println("ID: " + id);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+    }
+}
+```
+
+### Output
+```text
+ID: 101
+Default constructor
+```
+
+**Note:** `this()` must be the first statement in a constructor.
+
+## 10. Important Rules
+
+1. Constructor name must match the class name.
+2. Constructors cannot have a return type.
+3. Constructors are called during object creation.
+4. Constructors can be overloaded.
+5. Constructors cannot be overridden.
+6. Constructors can have access modifiers.
+7. Constructors cannot be static, final or abstract.
+8. A class can have multiple constructors.
+9. If no constructor is declared, the compiler provides a default constructor.
+10. A constructor can call another constructor using `this()` or `super()`.
+
+
