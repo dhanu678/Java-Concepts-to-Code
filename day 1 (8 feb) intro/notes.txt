@@ -1,91 +1,264 @@
-Date: 08 Feb 2024
-Time: 07:00 PM
-Day 1
-Course: CSE Bootcamp
+# Day 01: Introduction to Computer & Java            
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-1. Course details
-- Prequisite :
-- English [Intermediate], basics computer,
-- No programming background.
-- myth: diffcult
-[What, why, when, how, which]
+# Topics Covered
 
-TOPIC: INTRODUCTION TO COMPUTER, PROGRAMS, SOFTWARE, PROGRAMMING LANGUAGE, JAVA
+1. Introduction to Computer
+2. Number Systems
+3. Program and Software
+4. Programming and Programming Languages
+5. Types of Programming Languages
+6. Introduction to Java
+7. Features of Java
+8. Platform Independence
+9. JDK, JRE and JVM
+10. Frontend and Server
+11. Types of Applications
+12. Website vs Web Application
 
-Computer - Compute [calculations]
-input -> processes -> output
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-0 and 1
-0 no voltage
-1 high voltage
+## 1. Introduction to Computer
 
-Binary Number Systems (0, 1)
-Octal Number Systems (0,1,2,3,4,5,6,7)
-Decimal Number System (0,1,2,3,4,5,6,7,8,9)
-Hexadecimal Number System (0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F)
+**Computer:** An electronic device that accepts data as input, processes it and produces output.
 
+The word Computer comes from **Compute**, which means calculation.
 
+### Working of Computer
 
-What is a program?  Set of instructions given to a computer to perform a certain task.
+`Input → Process → Output`
 
-What is a software? group of multiple programs
+**Example:**
+- Input: 10 + 20
+- Process: Addition
+- Output: 30
 
-Programming -> Writing instructions to the computer to get the task done.
+---
 
-Programming Language -> It is a languaguare used by programmers to communicate with the computer
+## 2. Number Systems
 
+A computer works with binary digits (0 and 1).
 
-Binary Language ->
+- 0 = Low voltage / OFF state
+- 1 = High voltage / ON state
 
+### Types of Number Systems
 
-Assembler ->
+| Number System | Base | Digits |
+|---|---|---|
+| Binary | 2 | 0, 1 |
+| Octal | 8 | 0–7 |
+| Decimal | 10 | 0–9 |
+| Hexadecimal | 16 | 0–9, A–F |
 
+---
 
-High Level Language ->
-C, C++, Java, Python, etc.
+## 3. What is a Program?
 
+A program is a set of instructions given to a computer to perform a specific task.
 
+**Example:** Calculator program.
 
-Core Java ->
-Platform independent
-Simple
-Object Oriented Language -> It is a way to represent real world entities in programming e.g a chair. It has four legs(properties). Anyone can sit on the chair(Behaviour)
+## 4. What is Software?
 
+Software is a collection of programs and related instructions used to perform specific tasks.
 
-C ->
+**Examples:** MS Word, Google Chrome, VLC Media Player.
 
-code -> compiler -> binary code .exe
+## 5. What is Programming?
 
-Platform Independence ->
+Programming is the process of writing instructions to tell a computer how to perform a task.
 
+## 6. What is a Programming Language?
 
-Java Code -> Compiler -> Intermediatory code/ Byte code -> platform independent -> binary code
+A programming language is a formal language used by programmers to write instructions for computers.
 
-WORA - write once run anywhere
+**Examples:** C, C++, Java, Python and JavaScript.
 
+---
 
-jdk - java development kit
+## 7. Types of Programming Languages
 
-jre - java runtime environment -> platform dependent
+### 1. Machine Language
+- Uses binary digits (0 and 1).
+- Directly understood by the processor.
+- Difficult for humans to understand.
 
-JVM - java virtual machine -> platform dependent
+### 2. Assembly Language
+- Uses symbolic instructions called mnemonics.
+- Requires an assembler to convert into machine code.
 
+### 3. High-Level Language
+- Easy for humans to read and understand.
+- Uses English-like syntax.
+- Requires a compiler or interpreter for execution.
 
+**Examples:** C, C++, Java and Python.
 
+---
 
-Frontend -> Wahtever we see on the screen is called as frontend
+## 8. Introduction to Java
 
-Server - A machine that is ON 24/7.
+Java is a high-level, object-oriented programming language developed by Sun Microsystems.
 
+### Features of Java
 
-Types of Application -
-Standalone Applications
-Web Applications
-Enterprise Applications
-Console Based Applications
+1. **Simple:** Easy-to-understand syntax.
+2. **Platform Independent:** Java bytecode can run on different platforms with compatible JVMs.
+3. **Object-Oriented:** Organizes programs using classes and objects.
+4. **Secure:** Provides runtime security features.
+5. **Robust:** Supports exception handling and automatic memory management.
 
+### Object-Oriented Example
 
-What is the difference between website and web application?
-Website is static whereas web application is Dyanmic
+**Real-world object: Chair**
 
-What is static data?
+Properties:
+- Colour
+- Size
+- Number of legs
+
+Behaviour:
+- Used for sitting.
+
+---
+
+## 9. Execution Process of C and Java
+
+### C Language
+
+`C Source Code → Compiler → Machine Code → Execution`
+
+### Java Language
+
+`Java Source Code → Compiler → Bytecode → JVM → Execution`
+
+### What is Bytecode?
+
+Bytecode is the intermediate code generated by the Java compiler and stored in a `.class` file.
+
+### Platform Independence
+
+Java bytecode is platform independent, but JVM implementations are platform dependent.
+
+**WORA = Write Once, Run Anywhere**
+
+---
+
+## 10. JDK, JRE and JVM
+
+### JDK – Java Development Kit
+- Used to develop Java applications.
+- Contains the Java compiler and development tools.
+- Includes runtime components.
+
+### JRE – Java Runtime Environment
+- Provides the environment to run Java applications.
+- Includes JVM and supporting libraries.
+
+### JVM – Java Virtual Machine
+- Executes Java bytecode.
+- Uses interpretation and JIT compilation.
+- Platform dependent.
+
+### Difference
+
+| JDK | JRE | JVM |
+|---|---|---|
+| Develops applications | Runs applications | Executes bytecode |
+| Development tools | Runtime libraries | Execution engine |
+| Includes runtime components | Includes JVM | Part of runtime |
+
+---
+
+## 11. Frontend and Server
+
+### Frontend
+The part of an application that users see and interact with.
+
+**Examples:** Buttons, images, forms and menus.
+
+### Server
+A computer or software system that provides services, resources or data to client devices.
+
+---
+
+## 12. Types of Applications
+
+### 1. Standalone Applications
+Applications that run directly on a computer.
+
+**Example:** Calculator, Notepad.
+
+### 2. Web Applications
+Applications accessed through a web browser.
+
+**Example:** Gmail, Google Docs.
+
+### 3. Enterprise Applications
+Large-scale applications used by organizations.
+
+**Example:** Banking systems, Hospital Management Systems.
+
+### 4. Console-Based Applications
+Applications that interact with users through a text-based interface.
+
+**Example:** Java Calculator Program.
+
+---
+
+## 13. Website vs Web Application
+
+| Website | Web Application |
+|---|---|
+| Mainly provides information | Allows users to perform tasks |
+| Often content-focused | Usually interaction-focused |
+| Can be static or dynamic | Usually dynamic |
+| Example: Informational website | Example: Online Banking |
+
+**Note:** Modern websites can also have dynamic features.
+
+---
+
+## 14. Quick Revision
+
+| Question | Answer |
+|---|---|
+| What is Compute? | Calculation |
+| What is a Program? | Set of instructions |
+| What is Software? | Collection of programs and related instructions |
+| What is Binary? | Number system with 0 and 1 |
+| Who developed Java? | Sun Microsystems |
+| What is WORA? | Write Once, Run Anywhere |
+| What is JVM? | Java Virtual Machine |
+| What is JDK? | Java Development Kit |
+| What is JRE? | Java Runtime Environment |
+| What is Bytecode? | Intermediate code generated by Java compiler |
+
+---
+
+## 15. Practice Questions
+
+1. What is a computer?
+2. Explain Input, Process and Output.
+3. Explain the four number systems.
+4. What is the difference between a program and software?
+5. Explain the types of programming languages.
+6. What is Java?
+7. Explain five features of Java.
+8. What is platform independence?
+9. Explain WORA.
+10. Differentiate between JDK, JRE and JVM.
+11. Explain Java execution.
+12. Differentiate between a website and web application.
+
+---
+
+## Key Takeaway
+
+Java is a high-level, object-oriented and platform-independent programming language.
+
+**Remember:**
+
+`Java Code → Compiler → Bytecode → JVM → Execution`
+
