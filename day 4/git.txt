@@ -1,35 +1,543 @@
-Date: 12 Feb 2024
-Time: 08:30 AM
-Day 4
-Course: CSE Bootcamp 
+# Day 04 – Type Casting, Git and GitHub
+-------------------------------------------------------------------------------------------
+## Topics Covered
 
+1. Type Casting in Java
+2. Implicit Type Casting
+3. Explicit Type Casting
+4. Introduction to Git
+5. Git Commands
+6. GitHub
+7. Connecting Local Repository to GitHub
 
-Topic: Type Casting, Git and GitHub
+---
 
-Git - Version Controlling Tool
+# PART 1: TYPE CASTING IN JAVA
 
-U - untracked
-A - added
-M - modified
+## 1. What is Type Casting?
 
-commands - 
-    git init : it will initialize a empty git repository in you project folder
-    git add . : it adds the each and every file to the staging area
-    git add CharacterDemo.java : it adds the specific file to the staging area
-    git status :  it shows us which files are in staging area and whichare not in staging area
-    git commit -m "added new feature"
+Type casting is the process of converting one data type into another data type.
 
+**Example:**
 
+Converting an `int` value into a `double` value.
 
-GitHub - 
-    git branch -M main: it create a new main branch in the repository
-    git remote add origin url: it will connect out local machine to the remote github repository
-    git push -u origin main: changes that are commited will be uploaded to the github repository
+Java supports two types of type casting:
 
+1. Implicit Type Casting
+2. Explicit Type Casting
 
+## 2. Implicit Type Casting (Widening)
 
-Type Casting - 
-    Converting one dayatype into another is called as type casting
+Implicit type casting is the automatic conversion of a smaller data type into a larger compatible data type.
 
-    Implicit type casting - automatically done by java
-    Explicit type Casting - we have to provide what type to change
+It is also called **Widening Casting**.
+
+### Conversion Order
+
+```text
+byte → short → int → long → float → double
+                  ↑
+                 char
+```
+
+### Example
+
+```java
+class ImplicitCasting {
+
+    public static void main(String[] args) {
+
+        int a = 100;
+
+        double b = a;
+
+        System.out.println("Integer Value: " + a);
+        System.out.println("Double Value: " + b);
+    }
+}
+```
+
+### Output
+
+```text
+Integer Value: 100
+Double Value: 100.0
+```
+
+**Explanation:**
+
+- `a` is an integer variable.
+- `b` is a double variable.
+- Java automatically converts the integer value into a double value.
+
+No manual conversion is required.
+
+## 3. Explicit Type Casting (Narrowing)
+
+Explicit type casting is the manual conversion of a larger data type into a smaller compatible data type.
+
+It is also called **Narrowing Casting**.
+
+### Syntax
+
+```java
+destinationType variableName = (destinationType) value;
+```
+
+### Example
+
+```java
+class ExplicitCasting {
+
+    public static void main(String[] args) {
+
+        double a = 100.75;
+
+        int b = (int) a;
+
+        System.out.println("Double Value: " + a);
+        System.out.println("Integer Value: " + b);
+    }
+}
+```
+
+### Output
+
+```text
+Double Value: 100.75
+Integer Value: 100
+```
+
+**Explanation:**
+
+- `a` stores a double value.
+- `(int)` converts the double into an integer.
+- The decimal portion is removed.
+
+**Important:** Explicit casting may result in data loss or overflow.
+
+## 4. Difference Between Implicit and Explicit Casting
+
+| Implicit Casting | Explicit Casting |
+|---|---|
+| Automatic conversion | Manual conversion |
+| Also called widening | Also called narrowing |
+| Usually converts smaller to larger types | Usually converts larger to smaller types |
+| Generally no precision loss for integer widening | May lose information |
+| No casting operator required | Casting operator required |
+
+## 5. More Type Casting Examples
+
+### Example 1: int to double
+
+```java
+int a = 10;
+double b = a;
+
+System.out.println(b);
+```
+
+Output:
+
+```text
+10.0
+```
+
+### Example 2: double to int
+
+```java
+double a = 25.89;
+int b = (int) a;
+
+System.out.println(b);
+```
+
+Output:
+
+```text
+25
+```
+
+### Example 3: char to int
+
+```java
+char ch = 'A';
+int value = ch;
+
+System.out.println(value);
+```
+
+Output:
+
+```text
+65
+```
+
+### Example 4: int to char
+
+```java
+int value = 66;
+char ch = (char) value;
+
+System.out.println(ch);
+```
+
+Output:
+
+```text
+B
+```
+
+---
+
+# PART 2: GIT AND GITHUB
+
+## 6. What is Git?
+
+Git is a distributed version control system used to track changes in source code and collaborate with other developers.
+
+### Why Do We Use Git?
+
+- To track code changes.
+- To maintain different versions of a project.
+- To restore previous versions.
+- To collaborate with other developers.
+- To manage project source code.
+
+## 7. What is GitHub?
+
+GitHub is a cloud-based platform used to host Git repositories and collaborate with developers.
+
+### Difference Between Git and GitHub
+
+| Git | GitHub |
+|---|---|
+| Version control system | Platform for hosting Git repositories |
+| Works locally | Works online |
+| Tracks code changes | Stores and shares repositories |
+| Command-line tool | Web-based platform with Git integration |
+
+## 8. Git File Status
+
+Git tracks files using different statuses.
+
+| Status | Meaning |
+|---|---|
+| U | Untracked |
+| A | Added |
+| M | Modified |
+
+### Explanation
+
+**U – Untracked**
+
+A new file that Git is not tracking yet.
+
+**A – Added**
+
+A file added to the staging area.
+
+**M – Modified**
+
+An already tracked file whose content has changed.
+
+## 9. Git Workflow
+
+Git follows three important stages:
+
+1. Working Directory
+2. Staging Area
+3. Local Repository
+
+### Git Workflow Diagram
+
+```text
+Working Directory
+       |
+       | git add
+       v
+ Staging Area
+       |
+       | git commit
+       v
+ Local Repository
+       |
+       | git push
+       v
+ GitHub Remote Repository
+```
+
+## 10. Important Git Commands
+
+### 1. git init
+
+Initializes an empty Git repository in the current project folder.
+
+```bash
+git init
+```
+
+### 2. git add .
+
+Adds all changes in the current directory and its subdirectories to the staging area.
+
+```bash
+git add .
+```
+
+### 3. git add filename
+
+Adds a specific file to the staging area.
+
+```bash
+git add CharacterDemo.java
+```
+
+### 4. git status
+
+Displays the current status of files in the repository.
+
+```bash
+git status
+```
+
+### 5. git commit
+
+Saves staged changes in the local repository.
+
+```bash
+git commit -m "Added new feature"
+```
+
+**Note:** The `-m` option is used to provide a commit message.
+
+## 11. GitHub Commands
+
+### 1. git branch -M main
+
+Renames the current branch to `main`.
+
+```bash
+git branch -M main
+```
+
+### 2. git remote add origin URL
+
+Connects the local Git repository to a remote GitHub repository.
+
+```bash
+git remote add origin https://github.com/username/repository.git
+```
+
+### 3. git push -u origin main
+
+Uploads committed changes from the local main branch to the remote repository.
+
+```bash
+git push -u origin main
+```
+
+**Explanation:**
+- `push` – Uploads commits.
+- `-u` – Sets the upstream tracking branch.
+- `origin` – Remote repository name.
+- `main` – Branch name.
+
+---
+
+## 12. Complete Git and GitHub Workflow
+
+Follow these commands when uploading a new Java project to GitHub for the first time.
+
+### Step 1: Initialize Git
+
+```bash
+git init
+```
+
+### Step 2: Add Files
+
+```bash
+git add .
+```
+
+### Step 3: Check Status
+
+```bash
+git status
+```
+
+### Step 4: Commit Changes
+
+```bash
+git commit -m "Initial commit"
+```
+
+### Step 5: Rename Branch
+
+```bash
+git branch -M main
+```
+
+### Step 6: Connect GitHub Repository
+
+```bash
+git remote add origin https://github.com/username/repository.git
+```
+
+### Step 7: Push Changes
+
+```bash
+git push -u origin main
+```
+
+### Workflow Summary
+
+```text
+Create Project
+     |
+     v
+  git init
+     |
+     v
+  git add .
+     |
+     v
+  git status
+     |
+     v
+  git commit -m "Initial commit"
+     |
+     v
+  git branch -M main
+     |
+     v
+  git remote add origin URL
+     |
+     v
+  git push -u origin main
+     |
+     v
+  Project Uploaded to GitHub
+```
+
+---
+
+## 13. Common Git Commands for Daily Use
+
+| Command | Purpose |
+|---|---|
+| `git init` | Initialize repository |
+| `git status` | Check file status |
+| `git add .` | Stage all changes |
+| `git add filename` | Stage a specific file |
+| `git commit -m "message"` | Save changes locally |
+| `git log` | View commit history |
+| `git branch` | List branches |
+| `git remote -v` | View remote URLs |
+| `git push` | Upload commits |
+| `git pull` | Fetch and integrate remote changes |
+| `git clone URL` | Copy a remote repository locally |
+
+---
+
+## 14. Interview Questions
+
+### Q1. What is type casting?
+
+Type casting is the process of converting one data type into another.
+
+### Q2. What are the two types of type casting in Java?
+
+1. Implicit Type Casting
+2. Explicit Type Casting
+
+### Q3. What is widening casting?
+
+Automatic conversion of a smaller compatible numeric type into a larger type.
+
+### Q4. What is narrowing casting?
+
+Manual conversion of a larger numeric type into a smaller type.
+
+### Q5. What is Git?
+
+Git is a distributed version control system.
+
+### Q6. What is GitHub?
+
+GitHub is a platform for hosting Git repositories and collaborating on projects.
+
+### Q7. What is the purpose of git init?
+
+It initializes a Git repository.
+
+### Q8. What is the purpose of git add?
+
+It adds changes to the staging area.
+
+### Q9. What is the purpose of git commit?
+
+It saves staged changes in the local repository.
+
+### Q10. What is the purpose of git push?
+
+It uploads committed changes to a remote repository.
+
+### Q11. What is the difference between Git and GitHub?
+
+Git is a version control system, whereas GitHub is an online platform for hosting and collaborating on Git repositories.
+
+### Q12. What is the staging area?
+
+It is the intermediate area where changes are prepared before committing.
+
+---
+
+## 15. Practice Programs
+
+1. Convert an int value into double using implicit casting.
+2. Convert a double value into int using explicit casting.
+3. Convert a char into int.
+4. Convert an int into char.
+5. Demonstrate data loss during narrowing casting.
+6. Create a Java project and initialize a Git repository.
+7. Add a Java file to the staging area.
+8. Commit your Java program.
+9. Connect your local repository to GitHub.
+10. Push your Java project to GitHub.
+
+---
+
+## Quick Revision
+
+| Concept | Remember |
+|---|---|
+| Type Casting | Converting one data type into another |
+| Implicit Casting | Automatic conversion |
+| Explicit Casting | Manual conversion |
+| Git | Version control system |
+| GitHub | Online Git repository hosting platform |
+| U | Untracked |
+| A | Added |
+| M | Modified |
+| git init | Initialize repository |
+| git add | Stage changes |
+| git commit | Save changes locally |
+| git push | Upload commits |
+| git pull | Fetch and integrate changes |
+
+---
+
+## Key Takeaway
+
+**Java:** Type casting allows conversion between compatible data types.
+
+**Git:** Tracks changes in your source code.
+
+**GitHub:** Helps you store, manage and share your projects online.
+
+Remember the Git workflow:
+
+`git init → git add → git commit → git push`
