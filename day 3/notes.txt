@@ -1,0 +1,712 @@
+
+# Day 03 – Data Types, Variables & Operators
+-----------------------------------------------------------------
+## Topics Covered
+
+1. Introduction to Data Types
+2. Static vs Dynamic Typing
+3. Bits and Bytes
+4. Primitive Data Types
+5. Variables
+6. Keywords and Identifiers
+7. Naming Conventions
+8. Operators
+9. Arithmetic Operators
+10. Mixed Data Type Operations
+
+---
+
+## 1. What is a Data Type?
+
+A data type defines the type of value that a variable can store.
+
+**Examples:**
+- Integer – 100
+- Decimal – 10.5
+- Character – 'A'
+- Boolean – true or false
+
+### Is Java Statically Typed or Dynamically Typed?
+
+Java is a **statically typed language**.
+
+This means we must declare the data type of a variable before using it.
+
+Example:
+
+```java
+int age = 23;
+double salary = 25000.50;
+char grade = 'A';
+boolean isActive = true;
+```
+
+Here, each variable has a predefined data type.
+
+---
+
+## 2. Bits and Bytes
+
+Computers store and process information using binary digits.
+
+- Bit: Smallest unit of data (0 or 1).
+- Byte: A group of 8 bits.
+
+### Example
+
+```text
+1 Byte = 8 Bits
+```
+
+Binary number representation:
+
+| Position | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|---|---|---|---|---|---|---|---|---|
+| Value | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+The binary number `00001000` represents decimal number `8`.
+
+---
+
+## 3. Primitive Data Types in Java
+
+Java has 8 primitive data types.
+
+They are divided into four categories.
+
+### A. Integer Data Types
+
+Used to store whole numbers.
+
+| Data Type | Size | Range |
+|---|---:|---|
+| byte | 1 byte | -128 to 127 |
+| short | 2 bytes | -32,768 to 32,767 |
+| int | 4 bytes | -2³¹ to 2³¹ - 1 |
+| long | 8 bytes | -2⁶³ to 2⁶³ - 1 |
+
+Example:
+
+```java
+class IntegerDemo {
+    public static void main(String[] args) {
+
+        byte a = 10;
+        short b = 200;
+        int c = 50000;
+        long d = 100000L;
+
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+        System.out.println(d);
+    }
+}
+```
+
+### B. Decimal Data Types
+
+Used to store decimal numbers.
+
+| Data Type | Size | Description |
+|---|---:|---|
+| float | 4 bytes | Single precision |
+| double | 8 bytes | Double precision |
+
+Example:
+
+```java
+class DecimalDemo {
+    public static void main(String[] args) {
+
+        float price = 10.5f;
+        double salary = 25000.75;
+
+        System.out.println(price);
+        System.out.println(salary);
+    }
+}
+```
+
+**Note:** Use `f` or `F` after a float value.
+
+### C. Character Data Type
+
+Used to store a single character.
+
+| Data Type | Size |
+|---|---:|
+| char | 2 bytes |
+
+Example:
+
+```java
+class CharDemo {
+    public static void main(String[] args) {
+
+        char grade = 'A';
+
+        System.out.println(grade);
+    }
+}
+```
+
+**Note:** Characters are written inside single quotes.
+
+### D. Boolean Data Type
+
+Used to store logical values.
+
+| Data Type | Values |
+|---|---|
+| boolean | true or false |
+
+Example:
+
+```java
+class BooleanDemo {
+    public static void main(String[] args) {
+
+        boolean isJavaEasy = true;
+        boolean isCompleted = false;
+
+        System.out.println(isJavaEasy);
+        System.out.println(isCompleted);
+    }
+}
+```
+
+---
+
+## 4. What are Primitive Data Types?
+
+Primitive data types are the basic built-in data types in Java that store simple values.
+
+### All 8 Primitive Data Types
+
+```text
+Integer:
+byte, short, int, long
+
+Decimal:
+float, double
+
+Character:
+char
+
+Boolean:
+boolean
+```
+
+---
+
+## 5. What is a Variable?
+
+A variable is a named memory location used to store data.
+
+### Syntax
+
+```java
+data_type variable_name = value;
+```
+
+### Example
+
+```java
+class VariableDemo {
+    public static void main(String[] args) {
+
+        int age = 23;
+        String name = "Dhanashree";
+        double salary = 25000.50;
+
+        System.out.println(age);
+        System.out.println(name);
+        System.out.println(salary);
+    }
+}
+```
+
+### Output
+
+```text
+23
+Dhanashree
+25000.5
+```
+
+### Types of Variable Naming Styles
+
+| Style | Example |
+|---|---|
+| camelCase | accountNumber |
+| snake_case | account_number |
+| PascalCase | AccountNumber |
+| Mixed case | account_Number |
+
+**Java naming convention:**
+- Class names usually start with a capital letter.
+- Variable names usually start with a lowercase letter.
+
+---
+
+## 6. Keywords in Java
+
+Keywords are reserved words that have predefined meanings in Java.
+
+They cannot be used as variable, class or method names.
+
+### Examples
+
+```text
+byte
+short
+int
+long
+float
+double
+char
+boolean
+class
+public
+static
+void
+if
+else
+return
+```
+
+Example:
+
+```java
+int age = 23;
+```
+
+Here, `int` is a keyword and `age` is an identifier.
+
+---
+
+## 7. What is an Identifier?
+
+An identifier is a name given to a class, variable, method or other program element.
+
+### Rules for Identifiers
+
+1. An identifier can contain letters (A-Z, a-z), digits (0-9), underscore (_) and dollar sign ($).
+2. It cannot start with a digit.
+3. It cannot be a Java keyword.
+4. Spaces are not allowed.
+5. Java identifiers are case-sensitive.
+
+### Valid Identifiers
+
+```java
+accountNumber
+account18
+_accountNumber
+$accountNumber
+```
+
+### Invalid Identifiers
+
+```java
+0accountNumber
+18accountNumber
+class
+account number
+```
+
+---
+
+## 8. Naming Conventions in Java
+
+| Element | Convention | Example |
+|---|---|---|
+| Class | PascalCase | StudentDetails |
+| Variable | camelCase | studentName |
+| Method | camelCase | calculateSalary |
+| Constant | UPPER_SNAKE_CASE | MAX_VALUE |
+
+### Example
+
+```java
+class StudentDetails {
+
+    int studentAge;
+    String studentName;
+
+    void displayDetails() {
+        System.out.println(studentName);
+        System.out.println(studentAge);
+    }
+}
+```
+
+---
+
+## 9. What are Operators?
+
+An operator is a symbol used to perform operations on values or variables.
+
+The values on which operators perform operations are called **operands**.
+
+Example:
+
+```java
+int result = 10 + 20;
+```
+
+Here:
+- `+` is the operator.
+- `10` and `20` are operands.
+- `result` stores the answer.
+
+---
+
+## 10. Arithmetic Operators
+
+Arithmetic operators are used to perform mathematical operations.
+
+| Operator | Name | Example | Result |
+|---|---|---|---|
+| + | Addition | 10 + 5 | 15 |
+| - | Subtraction | 10 - 5 | 5 |
+| * | Multiplication | 10 * 5 | 50 |
+| / | Division | 10 / 5 | 2 |
+| % | Modulus | 10 % 3 | 1 |
+
+### Java Program
+
+```java
+class ArithmeticDemo {
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 3;
+
+        System.out.println(a + b);
+        System.out.println(a - b);
+        System.out.println(a * b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+    }
+}
+```
+
+### Output
+
+```text
+13
+7
+30
+3
+1
+```
+
+**Important:**
+- `/` performs division.
+- `%` returns the remainder.
+- Integer division removes the fractional part.
+
+Example:
+
+```java
+System.out.println(10 / 3);   // 3
+System.out.println(10 % 3);   // 1
+```
+
+---
+
+## 11. Assignment Operator
+
+Assignment operators are used to assign values to variables.
+
+| Operator | Example | Meaning |
+|---|---|---|
+| = | a = 10 | Assign 10 to a |
+| += | a += 5 | a = a + 5 |
+| -= | a -= 5 | a = a - 5 |
+| *= | a *= 5 | a = a * 5 |
+| /= | a /= 5 | a = a / 5 |
+| %= | a %= 5 | a = a % 5 |
+
+### Example
+
+```java
+class AssignmentDemo {
+    public static void main(String[] args) {
+
+        int a = 10;
+
+        a += 5;
+        System.out.println(a);
+
+        a -= 3;
+        System.out.println(a);
+    }
+}
+```
+
+### Output
+
+```text
+15
+12
+```
+
+---
+
+## 12. Mixed Data Type Operations
+
+When we perform arithmetic operations using different data types, Java follows numeric promotion rules.
+
+### Important Rules
+
+- byte, short and char are promoted to int during most arithmetic operations.
+- If one operand is long, the result is generally long.
+- If one operand is float, the result is generally float.
+- If one operand is double, the result is double.
+
+### Example 1: int + byte
+
+```java
+class MixedDemo1 {
+    public static void main(String[] args) {
+
+        int a = 10;
+        byte b = 20;
+
+        System.out.println(a + b);
+    }
+}
+```
+
+**Output:**
+
+```text
+30
+```
+
+### Example 2: int + double
+
+```java
+class MixedDemo2 {
+    public static void main(String[] args) {
+
+        int a = 10;
+        double b = 5.5;
+
+        System.out.println(a + b);
+    }
+}
+```
+
+**Output:**
+
+```text
+15.5
+```
+
+### Example 3: int + char
+
+```java
+class MixedDemo3 {
+    public static void main(String[] args) {
+
+        int a = 10;
+        char b = 'A';
+
+        System.out.println(a + b);
+    }
+}
+```
+
+**Output:**
+
+```text
+75
+```
+
+Explanation:
+
+`A` has the numeric Unicode value 65.
+
+Therefore:
+
+`10 + 65 = 75`
+
+---
+
+## 13. Important Concept: Type Promotion
+
+In Java, smaller integer types are promoted to `int` during arithmetic calculations.
+
+Example:
+
+```java
+byte a = 10;
+byte b = 20;
+
+// byte result = a + b;  // Compilation error
+
+int result = a + b;
+
+System.out.println(result);
+```
+
+**Output:**
+
+```text
+30
+```
+
+Explanation:
+
+Even though both variables are `byte`, the result of their addition is an `int`.
+
+---
+
+## 14. Common Errors
+
+### Error 1: Assigning a decimal value to int
+
+```java
+int a = 10.5;
+```
+
+**Reason:** A decimal value cannot be assigned directly to an integer variable.
+
+**Correction:**
+
+```java
+double a = 10.5;
+```
+
+### Error 2: Missing float suffix
+
+```java
+float price = 10.5;
+```
+
+**Correction:**
+
+```java
+float price = 10.5f;
+```
+
+### Error 3: Assigning int result to byte
+
+```java
+byte a = 10;
+byte b = 20;
+
+byte c = a + b;
+```
+
+**Reason:** Arithmetic operations promote byte values to int.
+
+**Correction:**
+
+```java
+int c = a + b;
+```
+
+---
+
+## 15. Interview Questions
+
+**Q1. Is Java statically typed or dynamically typed?**
+
+Java is a statically typed language.
+
+**Q2. How many primitive data types are available in Java?**
+
+There are 8 primitive data types.
+
+**Q3. What is a variable?**
+
+A variable is a named memory location used to store data.
+
+**Q4. What is the difference between a keyword and an identifier?**
+
+A keyword is a reserved word, while an identifier is a name given to a program element.
+
+**Q5. What is the size of int?**
+
+4 bytes (32 bits).
+
+**Q6. What is the size of char?**
+
+2 bytes (16 bits).
+
+**Q7. What is the difference between float and double?**
+
+Float uses 4 bytes, whereas double uses 8 bytes.
+
+**Q8. What is the modulus operator?**
+
+The `%` operator returns the remainder after division.
+
+**Q9. What happens when we add two byte variables?**
+
+They are promoted to int during arithmetic operations.
+
+**Q10. Can an identifier start with a number?**
+
+No.
+
+**Q11. What is an operand?**
+
+An operand is a value or variable on which an operator performs an operation.
+
+**Q12. What is type promotion?**
+
+Type promotion is the automatic conversion of smaller numeric types into larger numeric types during an operation.
+
+---
+
+## 16. Practice Programs
+
+1. Create a program using all integer data types.
+2. Create a program using float and double.
+3. Create a program to print a character.
+4. Create a program using boolean variables.
+5. Perform all five arithmetic operations using byte.
+6. Perform all five arithmetic operations using int.
+7. Perform all five arithmetic operations using float.
+8. Perform all five arithmetic operations using double.
+9. Perform arithmetic operations using char.
+10. Perform arithmetic operations using int and byte.
+11. Perform arithmetic operations using int and double.
+12. Perform arithmetic operations using int and char.
+13. Identify compilation errors in mixed data type operations.
+
+---
+
+## 17. Quick Revision
+
+| Concept | Remember |
+|---|---|
+| Data Type | Defines the type of data |
+| Variable | Named memory location |
+| Bit | 0 or 1 |
+| Byte | 8 bits |
+| Primitive Types | 8 |
+| Keyword | Reserved word |
+| Identifier | Name of a program element |
+| Operator | Performs an operation |
+| Operand | Value used in an operation |
+| Modulus (%) | Returns remainder |
+| Type Promotion | Automatic numeric conversion |
+
+---
+
+## Key Takeaway
+
+Java provides 8 primitive data types to store different kinds of values.
+
+Variables store data, identifiers give names to program elements, and operators perform operations on values.
+
+**Remember:**
+
+`Data Type → Variable → Value → Operator → Result`
