@@ -1,8 +1,7 @@
-Date: 12 Feb 2024
-Time: 08:30 AM
-Day 4
-Course: CSE Bootcamp 
 
+Day 5
+
+--------------------------------------------------------------------------
 
 Topic: Type Casting, Git and GitHub
 
